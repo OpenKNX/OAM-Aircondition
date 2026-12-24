@@ -391,8 +391,8 @@ void ToshibaDriver::parseResponse(std::vector<uint8_t> rawData)
             statusFeedback.roomTemperatureChanged(value);
             break;
         case ToshibaCommandType::ToshibaCommandTypeOutdoorTemperature:
-            logDebugP("Received outdoor temp: %d °C", (int)value);
-            statusFeedback.outsideTemperaturChanged(value);
+            logDebugP("Received outdoor temp: %d °C", (int)(int8_t)value);
+            statusFeedback.outsideTemperaturChanged(static_cast<int8_t>(value));
             break;
         case ToshibaCommandType::ToshibaCommandTypePowerSel:
         {
